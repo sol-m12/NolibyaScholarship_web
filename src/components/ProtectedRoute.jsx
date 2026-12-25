@@ -16,7 +16,7 @@ export default function ProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/admin-login" replace state={{ from: location }} />;
+    return <Navigate to="/manage-nolibya-x9k2-portal-login" replace state={{ from: location }} />;
   }
 
   return children;

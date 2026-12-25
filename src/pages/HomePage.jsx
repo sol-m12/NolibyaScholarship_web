@@ -108,9 +108,38 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
       <Navbar />
 
+      {/* Sticky Category Filter Bar — immediately below navbar */}
+      <nav
+        aria-label="Filter opportunities by category"
+        className="sticky top-[72px] z-20 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto whitespace-nowrap py-3 sm:justify-center sm:gap-2.5">
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-1 sm:px-5 sm:text-sm ${
+                    active
+                      ? 'bg-navy-900 text-white shadow-sm ring-2 ring-gold-400/60'
+                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-navy-200 hover:bg-navy-50 hover:text-navy-900'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="hero-pattern relative overflow-hidden pb-16 pt-12 text-white sm:pb-20 sm:pt-16">
+        <section className="hero-pattern relative overflow-hidden pb-14 pt-10 text-white sm:pb-16 sm:pt-12">
           <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-gold-400/10 blur-3xl" />
           <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-navy-400/15 blur-3xl" />
 
@@ -160,65 +189,41 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Filter Bar */}
-        <section className="relative z-10 mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-soft sm:p-5">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              {/* Category Chips */}
-              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
-                {CATEGORIES.map((category) => {
-                  const active = selectedCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      onClick={() => setSelectedCategory(category)}
-                      className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                        active
-                          ? 'bg-navy-900 text-white shadow-sm ring-2 ring-gold-400/50'
-                          : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-navy-200 hover:bg-navy-50 hover:text-navy-900'
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
+        {/* Secondary Filter Bar (Level & Funding) */}
+        <section className="relative z-10 mx-auto -mt-7 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-soft sm:px-5 sm:py-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <SlidersHorizontal className="h-3.5 w-3.5 text-navy-600" />
+                <span>Refine results</span>
               </div>
 
-              {/* Dropdowns */}
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 lg:hidden">
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
-                  <span>Filter by</span>
-                </div>
+              <div className="grid grid-cols-1 gap-2.5 sm:flex sm:items-center sm:gap-3">
+                <select
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
+                  aria-label="Filter by education level"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100"
+                >
+                  {EDUCATION_LEVELS.map((level) => (
+                    <option key={level} value={level}>
+                      {level === 'All' ? 'Level: All Levels' : level}
+                    </option>
+                  ))}
+                </select>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <select
-                    value={selectedLevel}
-                    onChange={(e) => setSelectedLevel(e.target.value)}
-                    aria-label="Filter by education level"
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100"
-                  >
-                    {EDUCATION_LEVELS.map((level) => (
-                      <option key={level} value={level}>
-                        {level === 'All' ? 'Level: All Levels' : level}
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    value={selectedFunding}
-                    onChange={(e) => setSelectedFunding(e.target.value)}
-                    aria-label="Filter by funding type"
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100"
-                  >
-                    {FUNDING_TYPES.map((funding) => (
-                      <option key={funding} value={funding}>
-                        {funding === 'All' ? 'Funding: All Types' : funding}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <select
+                  value={selectedFunding}
+                  onChange={(e) => setSelectedFunding(e.target.value)}
+                  aria-label="Filter by funding type"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100"
+                >
+                  {FUNDING_TYPES.map((funding) => (
+                    <option key={funding} value={funding}>
+                      {funding === 'All' ? 'Funding: All Types' : funding}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </div>

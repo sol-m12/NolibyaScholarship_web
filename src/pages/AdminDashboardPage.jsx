@@ -325,7 +325,7 @@ export default function AdminDashboardPage() {
 
   const handleLogout = async () => {
     await signOut();
-    navigate('/admin-login', { replace: true });
+    navigate('/manage-nolibya-x9k2-portal-login', { replace: true });
   };
 
   const stats = useMemo(() => {
@@ -451,20 +451,18 @@ export default function AdminDashboardPage() {
         {/* Create / Edit Form */}
         <section
           ref={formRef}
-          className={`scroll-mt-24 rounded-3xl border bg-white p-6 shadow-card transition-all sm:p-8 ${
-            editingId
+          className={`scroll-mt-24 rounded-3xl border bg-white p-6 shadow-card transition-all sm:p-8 ${editingId
               ? 'border-gold-400 ring-4 ring-gold-100'
               : 'border-slate-200/90'
-          }`}
+            }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div className="flex items-center gap-3">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                  editingId
+                className={`flex h-10 w-10 items-center justify-center rounded-xl ${editingId
                     ? 'bg-gold-100 text-gold-700'
                     : 'bg-navy-50 text-navy-800'
-                }`}
+                  }`}
               >
                 {editingId ? (
                   <Pencil className="h-5 w-5" />
@@ -839,11 +837,10 @@ export default function AdminDashboardPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setStatusFilter(tab.id)}
-                    className={`rounded-lg px-3 py-1.5 transition-colors ${
-                      statusFilter === tab.id
+                    className={`rounded-lg px-3 py-1.5 transition-colors ${statusFilter === tab.id
                         ? 'bg-navy-900 text-white shadow-sm'
                         : 'text-slate-600 hover:text-navy-900'
-                    }`}
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -909,9 +906,8 @@ export default function AdminDashboardPage() {
                     return (
                       <tr
                         key={item.id}
-                        className={`transition-colors ${
-                          isBeingEdited ? 'bg-gold-50/70' : 'hover:bg-slate-50/70'
-                        }`}
+                        className={`transition-colors ${isBeingEdited ? 'bg-gold-50/70' : 'hover:bg-slate-50/70'
+                          }`}
                       >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3.5">
@@ -961,8 +957,8 @@ export default function AdminDashboardPage() {
                                 deadline.isExpired
                                   ? 'Expired'
                                   : deadline.isClosingSoon
-                                  ? deadline.relativeLabel
-                                  : 'Open'
+                                    ? deadline.relativeLabel
+                                    : 'Open'
                               }
                             />
                           </div>

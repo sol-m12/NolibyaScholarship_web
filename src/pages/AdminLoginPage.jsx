@@ -18,7 +18,7 @@ export default function AdminLoginPage() {
   const { isAuthenticated, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectPath = location.state?.from?.pathname || '/admin';
+  const redirectPath = location.state?.from?.pathname || '/manage-nolibya-x9k2-portal';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

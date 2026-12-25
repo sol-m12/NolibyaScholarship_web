@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, GraduationCap, MapPin } from 'lucide-react';
 import { BRAND } from '../lib/constants';
 import { getDeadlineInfo } from '../utils/formatters';
-import { CategoryBadge, FundingBadge } from './Badge';
+import { FundingBadge } from './Badge';
 
 export default function OpportunityCard({ opportunity }) {
   const [imageError, setImageError] = useState(false);
@@ -22,36 +22,57 @@ export default function OpportunityCard({ opportunity }) {
   return (
     <Link
       to={`/opportunity/${opportunity.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-navy-200 hover:shadow-card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_12px_-4px_rgba(6,37,71,0.08)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-navy-200/90 hover:shadow-[0_22px_40px_-14px_rgba(6,37,71,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2"
     >
+      {/* Subtle Hover Accent Bar */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-navy-900 via-gold-400 to-navy-600 transition-transform duration-300 ease-out group-hover:scale-x-100"
+        aria-hidden="true"
+      />
+
       {/* Banner Image */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy-900">
         {showImage ? (
-          <img
-            src={opportunity.image_url}
-            alt={opportunity.title}
-            loading="lazy"
-            onError={() => setImageError(true)}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          />
+          <>
+            <img
+              src={opportunity.image_url}
+              alt={opportunity.title}
+              loading="lazy"
+              onError={() => setImageError(true)}
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/55 via-navy-950/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-65"
+              aria-hidden="true"
+            />
+          </>
         ) : (
-          <div className="hero-pattern flex h-full w-full flex-col items-center justify-center p-4 text-center">
+          <div className="mission-banner flex h-full w-full flex-col items-center justify-center p-4 text-center">
             <img
               src={BRAND.logoPath}
               alt={BRAND.name}
-              className="h-14 w-14 rounded-full border-2 border-gold-400/80 object-cover shadow-md"
+              className="h-14 w-14 rounded-full border-2 border-gold-400/90 object-cover shadow-lg transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="mt-2 font-display text-xs font-bold uppercase tracking-wider text-gold-200/90">
+            <span className="mt-2 font-display text-[11px] font-bold uppercase tracking-widest text-gold-200/90">
               {opportunity.category || 'Opportunity'}
             </span>
           </div>
         )}
 
-        {/* Urgency Pill Overlay */}
+        {/* Top-left Category Glass Pill */}
+        {opportunity.category && (
+          <div className="absolute left-3 top-3">
+            <span className="inline-flex items-center rounded-full border border-white/25 bg-navy-950/70 px-2.5 py-1 text-[11px] font-bold tracking-wide text-white shadow-sm backdrop-blur-md">
+              {opportunity.category}
+            </span>
+          </div>
+        )}
+
+        {/* Top-right Urgency / Status Pill */}
         {deadline.isClosingSoon && !deadline.isExpired && (
           <div className="absolute right-3 top-3">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-sm backdrop-blur-sm ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-md backdrop-blur-sm ${
                 deadline.status === 'urgent'
                   ? 'bg-rose-600/95 text-white'
                   : 'bg-amber-500/95 text-white'
@@ -65,7 +86,7 @@ export default function OpportunityCard({ opportunity }) {
 
         {deadline.isExpired && (
           <div className="absolute right-3 top-3">
-            <span className="inline-flex items-center rounded-full bg-red-700/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+            <span className="inline-flex items-center rounded-full bg-red-700/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-md">
               Closed
             </span>
           </div>
@@ -75,25 +96,32 @@ export default function OpportunityCard({ opportunity }) {
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <CategoryBadge value={opportunity.category} />
           <FundingBadge value={opportunity.funding_type} />
         </div>
 
-        <h3 className="font-display text-[17px] font-bold leading-snug text-navy-900 line-clamp-2 transition-colors group-hover:text-navy-600">
+        <h3 className="font-display text-[17px] font-bold leading-snug tracking-tight text-navy-900 line-clamp-2 transition-colors duration-200 group-hover:text-navy-600">
           {opportunity.title}
         </h3>
 
-        <div className="mt-3.5 space-y-2 text-sm text-slate-600">
+        <div className="mt-4 space-y-2.5 text-sm text-slate-600">
           {opportunity.country && (
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-gold-500" />
-              <span className="truncate">{opportunity.country}</span>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gold-50 text-gold-600 ring-1 ring-gold-200/70">
+                <MapPin className="h-3.5 w-3.5" />
+              </span>
+              <span className="truncate font-medium text-slate-700">
+                {opportunity.country}
+              </span>
             </div>
           )}
           {opportunity.level && (
-            <div className="flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 shrink-0 text-navy-500" />
-              <span className="truncate">{opportunity.level}</span>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy-700 ring-1 ring-navy-100">
+                <GraduationCap className="h-3.5 w-3.5" />
+              </span>
+              <span className="truncate font-medium text-slate-700">
+                {opportunity.level}
+              </span>
             </div>
           )}
         </div>
@@ -106,9 +134,9 @@ export default function OpportunityCard({ opportunity }) {
               {deadline.hasDeadline ? deadline.label : deadline.shortLabel}
             </span>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-navy-800 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-gold-600">
-            Details
-            <ArrowRight className="h-3.5 w-3.5" />
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-navy-50 px-2.5 py-1 text-xs font-bold text-navy-800 transition-all duration-200 group-hover:bg-navy-900 group-hover:text-white">
+            Explore
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>

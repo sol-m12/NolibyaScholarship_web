@@ -37,6 +37,29 @@
       linear-gradient(180deg, #062547 0%, #092d57 100%);
   }
 
+  .mission-banner {
+    background-color: #062547;
+    background-image:
+      radial-gradient(circle at 8% 18%, rgba(232, 197, 99, 0.22) 0%, transparent 38%),
+      radial-gradient(circle at 92% 24%, rgba(29, 84, 139, 0.55) 0%, transparent 44%),
+      radial-gradient(circle at 52% 110%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+      linear-gradient(125deg, #041b36 0%, #062547 48%, #0b3563 100%);
+  }
+
+  .brand-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .header-surface {
+    background: linear-gradient(
+      90deg,
+      rgba(242, 246, 250, 0.96) 0%,
+      rgba(255, 255, 255, 0.97) 42%,
+      rgba(254, 251, 240, 0.94) 100%
+    );
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

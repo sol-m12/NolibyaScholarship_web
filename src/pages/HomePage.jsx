@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  Globe2,
   RefreshCw,
   Search,
   Send,
+  ShieldCheck,
+  Sparkles,
   X,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
@@ -106,17 +109,113 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-[#F8FAFC]">
       <Navbar />
 
-      {/* Consolidated Sticky Navigation & Filter Bar */}
-      <section
-        aria-label="Filter opportunities"
-        className="sticky top-[72px] z-20 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md"
-      >
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-4">
-            {/* Category Tabs */}
+      <main className="flex-1">
+        {/* Dynamic Mission Branding Area */}
+        <section className="mission-banner relative overflow-hidden border-b border-gold-400/25 text-white">
+          {/* Subtle Dot Grid & Ambient Glows */}
+          <div
+            className="brand-dot-grid pointer-events-none absolute inset-0 opacity-40"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none -right-24 -top-24 absolute h-72 w-72 rounded-full bg-gold-400/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none -bottom-24 left-1/4 absolute h-64 w-64 rounded-full bg-navy-400/20 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+            <div className="flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
+              <div className="max-w-2xl flex-1">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold-300/35 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-gold-200 backdrop-blur-sm">
+                  <Sparkles className="h-3.5 w-3.5 text-gold-300" />
+                  <span>{BRAND.name} • Official Opportunities Hub</span>
+                </div>
+
+                <h1 className="mt-3.5 font-display text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+                  Turning{' '}
+                  <span className="bg-gradient-to-r from-gold-200 via-gold-300 to-gold-400 bg-clip-text text-transparent">
+                    dreams into degrees,
+                  </span>{' '}
+                  not dangerous journeys.
+                </h1>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-200/90 sm:text-sm">
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                    Verified listings
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Globe2 className="h-4 w-4 text-gold-300" />
+                    Global pathways
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Send className="h-3.5 w-3.5 text-sky-300" />
+                    Daily Telegram alerts
+                  </span>
+                </div>
+
+                {/* Live Search Bar */}
+                <div className="relative mt-5 max-w-xl">
+                  <label htmlFor="opportunity-search" className="sr-only">
+                    Search opportunities by title, country, or description
+                  </label>
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 sm:h-[18px] sm:w-[18px]" />
+                  <input
+                    id="opportunity-search"
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search scholarships by title, country, or keyword…"
+                    className="w-full rounded-2xl border border-white/25 bg-white/95 py-3 pl-11 pr-10 text-sm font-medium text-slate-900 placeholder-slate-400 shadow-lg backdrop-blur-sm transition-all focus:border-gold-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-gold-400/25 sm:py-3.5 sm:text-[15px]"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                      aria-label="Clear search"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Floating Brand Crest Flourish (Desktop) */}
+              <div className="relative hidden shrink-0 md:flex md:items-center md:justify-center">
+                <div
+                  className="absolute h-44 w-44 rounded-full border border-dashed border-gold-300/35"
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute h-36 w-36 rounded-full bg-gold-400/15 blur-xl"
+                  aria-hidden="true"
+                />
+                <div className="relative h-32 w-32 overflow-hidden rounded-full border-2 border-gold-400/90 bg-navy-950 shadow-2xl ring-8 ring-white/5">
+                  <img
+                    src={BRAND.logoPath}
+                    alt={`${BRAND.name} emblem`}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Unified Sticky Navigation & Filter Bar */}
+        <section
+          aria-label="Filter opportunities"
+          className="sticky top-[75px] z-20 border-b border-slate-200/80 bg-white/95 shadow-[0_6px_20px_-14px_rgba(6,37,71,0.18)] backdrop-blur-xl"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Row 1: Category Tabs */}
             <nav
               aria-label="Filter opportunities by category"
-              className="no-scrollbar flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap pb-0.5 lg:flex-1 lg:pb-0"
+              className="no-scrollbar flex items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-slate-100 py-3 sm:gap-2.5"
             >
               {CATEGORIES.map((category) => {
                 const active = selectedCategory === category;
@@ -126,10 +225,10 @@ export default function HomePage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-1 sm:text-sm ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-1 sm:px-5 sm:text-sm ${
                       active
-                        ? 'bg-navy-900 text-white shadow-sm ring-2 ring-gold-400/60'
-                        : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-navy-200 hover:bg-navy-50 hover:text-navy-900'
+                        ? 'bg-navy-900 text-white shadow-md ring-2 ring-gold-400/60'
+                        : 'border border-slate-200/90 bg-slate-50/90 text-slate-700 hover:border-navy-200 hover:bg-navy-50 hover:text-navy-900'
                     }`}
                   >
                     {category}
@@ -138,93 +237,64 @@ export default function HomePage() {
               })}
             </nav>
 
-            {/* Subtle Divider on Desktop */}
-            <div className="hidden h-6 w-px shrink-0 bg-slate-200 lg:block" aria-hidden="true" />
+            {/* Row 2: Horizontal Level & Funding Filters directly beneath Category Tabs */}
+            <div className="flex flex-col gap-2.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">
+                <select
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
+                  aria-label="Filter by education level"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100 sm:w-auto sm:px-3.5 sm:text-sm"
+                >
+                  {EDUCATION_LEVELS.map((level) => (
+                    <option key={level} value={level}>
+                      {level === 'All' ? 'Level: All Levels' : `Level: ${level}`}
+                    </option>
+                  ))}
+                </select>
 
-            {/* Level & Funding Dropdowns */}
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0 sm:items-center sm:gap-2.5">
-              <select
-                value={selectedLevel}
-                onChange={(e) => setSelectedLevel(e.target.value)}
-                aria-label="Filter by education level"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100 sm:w-auto sm:px-3.5 sm:text-sm"
-              >
-                {EDUCATION_LEVELS.map((level) => (
-                  <option key={level} value={level}>
-                    {level === 'All' ? 'Level: All' : level}
-                  </option>
-                ))}
-              </select>
+                <select
+                  value={selectedFunding}
+                  onChange={(e) => setSelectedFunding(e.target.value)}
+                  aria-label="Filter by funding type"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100 sm:w-auto sm:px-3.5 sm:text-sm"
+                >
+                  {FUNDING_TYPES.map((funding) => (
+                    <option key={funding} value={funding}>
+                      {funding === 'All' ? 'Funding: All Types' : `Funding: ${funding}`}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-              <select
-                value={selectedFunding}
-                onChange={(e) => setSelectedFunding(e.target.value)}
-                aria-label="Filter by funding type"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-navy-300 focus:border-navy-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-100 sm:w-auto sm:px-3.5 sm:text-sm"
-              >
-                {FUNDING_TYPES.map((funding) => (
-                  <option key={funding} value={funding}>
-                    {funding === 'All' ? 'Funding: All' : funding}
-                  </option>
-                ))}
-              </select>
+              <div className="flex items-center justify-between gap-3 sm:justify-end">
+                {!loading && !error && isSupabaseConfigured && (
+                  <p className="text-xs font-medium text-slate-500 sm:text-sm">
+                    Showing{' '}
+                    <span className="font-bold text-navy-900">
+                      {filteredOpportunities.length}
+                    </span>{' '}
+                    open {filteredOpportunities.length === 1 ? 'opportunity' : 'opportunities'}
+                  </p>
+                )}
+
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-800 shadow-sm transition-colors hover:border-navy-300 hover:bg-navy-50"
+                  >
+                    <X className="h-3 w-3" />
+                    Reset
+                  </button>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <main className="flex-1">
         {/* Opportunities Listing Grid */}
-        <section className="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-          {/* Compact Feed Header & Live Search */}
-          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-lg font-bold tracking-tight text-navy-900 sm:text-xl">
-                Open Opportunities
-              </h1>
-              {!loading && !error && isSupabaseConfigured && (
-                <span className="inline-flex items-center rounded-full border border-navy-200/80 bg-navy-50 px-2.5 py-0.5 text-xs font-bold text-navy-800">
-                  {filteredOpportunities.length}
-                </span>
-              )}
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-navy-800 shadow-sm transition-colors hover:border-navy-300 hover:bg-navy-50"
-                >
-                  <X className="h-3 w-3" />
-                  Reset
-                </button>
-              )}
-            </div>
-
-            <div className="relative w-full sm:w-72 md:w-80">
-              <label htmlFor="opportunity-search" className="sr-only">
-                Search opportunities by title, country, or description
-              </label>
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                id="opportunity-search"
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search title, country, or keyword…"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder-slate-400 shadow-card transition-colors focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-100"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
-                  aria-label="Clear search"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-          </div>
-
+        <section className="mx-auto max-w-7xl px-4 pb-16 pt-7 sm:px-6 lg:px-8">
           {/* Missing Env State */}
           {!isSupabaseConfigured ? (
             <div className="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-amber-50/80 p-8 text-center">
@@ -312,7 +382,7 @@ export default function HomePage() {
           )}
 
           {/* Community Telegram CTA Banner */}
-          <div className="mt-14 overflow-hidden rounded-3xl border border-gold-300/40 bg-navy-900 p-7 text-white shadow-soft sm:p-10">
+          <div className="mission-banner mt-14 overflow-hidden rounded-3xl border border-gold-400/35 p-7 text-white shadow-soft sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div className="max-w-xl">
                 <span className="inline-flex items-center rounded-full bg-gold-400/15 px-3 py-1 text-xs font-semibold text-gold-300">

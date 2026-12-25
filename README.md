@@ -36,10 +36,11 @@ A fast, modern, mobile-responsive scholarship and opportunity listing web applic
    ```
 
 3. **Configure environment variables:**
-   Copy `.env.example` to `.env` and fill in your Supabase credentials:
+   Copy `.env.example` to `.env` and fill in your Supabase credentials (and optional GA4 Measurement ID):
    ```env
    VITE_SUPABASE_URL=https://your-project-id.supabase.co
    VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
    ```
 
 4. **Run locally:**
@@ -51,6 +52,15 @@ A fast, modern, mobile-responsive scholarship and opportunity listing web applic
    ```bash
    npm run build
    ```
+
+## Analytics (Google Analytics 4)
+
+The app includes SPA-aware **Google Analytics 4** tracking via [analytics.js](src/lib/analytics.js) and [AnalyticsTracker.jsx](src/components/AnalyticsTracker.jsx):
+
+- Activates automatically once `VITE_GA_MEASUREMENT_ID` (format `G-...`) is set in `.env` / Netlify environment variables
+- Tracks every React Router page view without double-counting the initial load
+- Automatically excludes admin routes (`/admin`, `/admin-login`, `/manage-nolibya-*`) from student reach metrics
+- Captures key impact events: `view_opportunity`, `apply_click`, `share_telegram`, `copy_opportunity_link`, and `join_telegram_click`
 
 ## Supabase Schema Mapping
 
@@ -76,4 +86,4 @@ Uploaded banner images are saved to the **`opportunity-images`** Storage bucket 
 - Build command: `npm run build`
 - Publish directory: `dist`
 - SPA routing: `public/_redirects` is included with `/*    /index.html   200`
-- Environment variables: Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in **Site Settings → Environment Variables** before deploying.
+- Environment variables: Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and optionally `VITE_GA_MEASUREMENT_ID` in **Site Settings → Environment Variables** before deploying.

@@ -23,6 +23,7 @@ import {
 } from '../components/Badge';
 import { BRAND, OPPORTUNITY_COLUMNS, SUPABASE_TABLE } from '../lib/constants';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { trackEvent } from '../lib/analytics';
 import {
   getDeadlineInfo,
   getTelegramShareUrl,
@@ -81,6 +82,12 @@ export default function OpportunityDetailPage() {
   useEffect(() => {
     if (opportunity?.title) {
       document.title = `${opportunity.title} — ${BRAND.name}`;
+      trackEvent('view_opportunity', {
+        opportunity_id: opportunity.id,
+        category: opportunity.category || undefined,
+        funding_type: opportunity.funding_type || undefined,
+        level: opportunity.level || undefined,
+      });
     }
     return () => {
       document.title = `${BRAND.name} — ${BRAND.motto}`;
@@ -89,6 +96,10 @@ export default function OpportunityDetailPage() {
 
   const handleCopyLink = async () => {
     const shareUrl = window.location.href;
+    trackEvent('copy_opportunity_link', {
+      opportunity_id: opportunity?.id,
+      title: opportunity?.title,
+    });
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -343,6 +354,13 @@ export default function OpportunityDetailPage() {
                       href={opportunity.apply_url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('apply_click', {
+                          opportunity_id: opportunity.id,
+                          title: opportunity.title,
+                          category: opportunity.category || undefined,
+                        })
+                      }
                       className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2"
                     >
                       Apply Now
@@ -374,6 +392,12 @@ export default function OpportunityDetailPage() {
                     href={getTelegramShareUrl(shareUrl, opportunity.title)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('share_telegram', {
+                        opportunity_id: opportunity.id,
+                        title: opportunity.title,
+                      })
+                    }
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#229ED9]/30 bg-[#229ED9]/10 px-4 py-2.5 text-sm font-semibold text-[#1676A5] transition-colors hover:bg-[#229ED9] hover:text-white"
                   >
                     <Send className="h-4 w-4" />
@@ -426,6 +450,9 @@ export default function OpportunityDetailPage() {
                   href={BRAND.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('join_telegram_click', { location: 'detail_sidebar' })
+                  }
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-400 px-4 py-2.5 text-xs font-bold text-navy-950 transition-colors hover:bg-gold-300"
                 >
                   <Send className="h-3.5 w-3.5" />

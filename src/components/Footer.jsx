@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Send } from 'lucide-react';
 import { BRAND } from '../lib/constants';
+import { trackEvent } from '../lib/analytics';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -29,6 +30,7 @@ export default function Footer() {
             href={BRAND.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('join_telegram_click', { location: 'footer' })}
             className="inline-flex items-center gap-2 rounded-full border border-gold-400/60 bg-gold-400/10 px-5 py-2.5 text-sm font-semibold text-gold-200 transition-all duration-200 hover:bg-gold-400 hover:text-navy-950"
           >
             <Send className="h-4 w-4" />

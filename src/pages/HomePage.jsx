@@ -22,6 +22,7 @@ import {
   SUPABASE_TABLE,
 } from '../lib/constants';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { trackEvent } from '../lib/analytics';
 import { getDeadlineInfo } from '../utils/formatters';
 
 export default function HomePage() {
@@ -363,6 +364,9 @@ export default function HomePage() {
                     href={BRAND.telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('join_telegram_click', { location: 'home_empty' })
+                    }
                     className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
                   >
                     <Send className="h-4 w-4 text-gold-300" />
@@ -400,6 +404,9 @@ export default function HomePage() {
                 href={BRAND.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('join_telegram_click', { location: 'home_banner' })
+                }
                 className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-gold-400 px-6 py-3.5 text-sm font-bold text-navy-950 shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-300"
               >
                 <Send className="h-4 w-4" />

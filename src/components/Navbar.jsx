@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Send } from 'lucide-react';
 import { BRAND } from '../lib/constants';
+import { trackEvent } from '../lib/analytics';
 
 export default function Navbar() {
   return (
@@ -69,6 +70,7 @@ export default function Navbar() {
               href={BRAND.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('join_telegram_click', { location: 'navbar' })}
               className="group/btn inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-navy-900 to-navy-800 px-4 py-2.5 text-sm font-semibold text-white shadow-md ring-1 ring-navy-900/10 transition-all duration-200 hover:-translate-y-0.5 hover:from-navy-800 hover:to-navy-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2 sm:px-5"
             >
               <Send className="h-4 w-4 text-gold-300 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
